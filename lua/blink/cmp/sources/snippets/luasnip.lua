@@ -189,16 +189,16 @@ function source:execute(ctx, item)
   }
 
   local expand_params = snip:matches(require('luasnip.util.util').get_current_line_to_cursor())
-  if expand_params ~= nil then
-    if expand_params.clear_region ~= nil then
-      clear_region = expand_params.clear_region
-    elseif expand_params.trigger ~= nil then
-      clear_region = {
-        from = { cursor[1], cursor[2] - #expand_params.trigger },
-        to = cursor,
-      }
-    end
-  end
+  -- if expand_params ~= nil then
+  --   if expand_params.clear_region ~= nil then
+  --     clear_region = expand_params.clear_region
+  --   elseif expand_params.trigger ~= nil then
+  --     clear_region = {
+  --       from = { cursor[1], cursor[2] - #expand_params.trigger },
+  --       to = cursor,
+  --     }
+  --   end
+  -- end
 
   luasnip.snip_expand(snip, { expand_params = expand_params, clear_region = clear_region })
 end
